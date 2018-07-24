@@ -68,5 +68,5 @@ Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.0
 **Sudo password:** ubuntu
 **Root password:** ubuntu
 
-# STEP 4[skip to Step 5] - Install clion with dependencies and compile wallet code starting from ubuntu_16.04_x64-openbox-v1 image as a base
+# STEP 4[skip to Step 5] - Install clion with dependencies and compile wallet code using ubuntu_16.04_x64-openbox-v1 image as a base
 
