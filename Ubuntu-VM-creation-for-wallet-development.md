@@ -54,7 +54,7 @@ sudo apt remove snapd
 
 ```
 
-# STEP 2 - Create ubuntu_16.04_x64-openbox-v1 from Step 1 VirtualBox snapshot
+# STEP 2 - Publish snapshot for public use. Create ubuntu_16.04_x64-openbox-v1 from Step 1 VirtualBox snapshot
 
 1. Open Oracle VM VirtualBox Manager GUI app
 2. select the image we worked on and make sure "Current State(changed)" is selected
