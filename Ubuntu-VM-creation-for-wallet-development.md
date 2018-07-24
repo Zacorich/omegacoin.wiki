@@ -59,6 +59,7 @@ sudo apt remove snapd
 1. Open Oracle VM VirtualBox Manager GUI app
 2. select the image we worked on and make sure "Current State(changed)" is selected
 3. Press "Clone" button; give it a name; Clone type: Full Clone ; Snapshots: Current machine state; press "Clone"
+4. Upload C:\Users\<Username>\VirtualBox VMs\<Created clone> to some public place
 
 # STEP 3 - Get VirtualBox image where vanilla Ubuntu 16.04x64 server is installed
 Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.04_x64-openbox-v1](https://drive.google.com/open?id=1trf4lPNWNThcRes-7-q9hNyUd72_Gnvc)
