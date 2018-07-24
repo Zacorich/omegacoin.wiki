@@ -68,7 +68,7 @@ Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.0
 **Sudo password:** ubuntu
 **Root password:** ubuntu
 
-# STEP 4[skip to Step 5] - Install clion with dependencies and compile wallet code using ubuntu_16.04_x64-openbox-v1 image as a base
+# STEP 4[skip to Step 5] - Install omegacoin dependencies using ubuntu_16.04_x64-openbox-v1 image as a base
 
 1. [OPTIONAL]set host VirtualBox \ Devices \ Shared Folders \ Shared Folders Settings \ Add Share - Folder path: E:\ ; Auto-mount; Make Permanent ; Do this on both virtual machines and reboot them; to copy omegacoin precompiled project to save time run #sudo cp -R ~/CLionProjects/omegacoin/ /media/sf_E_DRIVE/omegacoin on vm containing it and run #mkdir -p ~/CLionProjects/omegacoin/ #sudo cp -R /media/sf_E_DRIVE/omegacoin ~/omegacoin/ ; sudo chown -R ubuntu:ubuntu ~/omegacoin/ ; chmod 777 -R ~/omegacoin/
 
@@ -85,7 +85,7 @@ sudo apt-get install -y libboost-all-dev
 sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler
 ```
 
-# STEP 5 - Compile latest wallet linux version[**Official compilation instruction for Ubuntu 16.04x64 vm**]
+# STEP 5[skip to Step 6] - Compile latest wallet linux version using ubuntu_16.04_x64-omega-deps as a base image [**Official compilation instruction for Ubuntu 16.04x64 quick compilation**]
 1. Download image with pre-installed dependencies
 
 2. Clone(1 minute) and compile(1 hour on 2 core 3 GB RAM) latest version of the wallet
@@ -108,16 +108,16 @@ sudo strip /usr/local/bin/omegacoind
 -- feel free to use /usr/local/bin/omegacoind on x64 linux systems
 ```
 
-Step 6 - TODO: Install clion and correct how system files sync is working
+Step 6[Skip to Step 7] - TODO: Install clion using ubuntu_16.04_x64-omega-deps as a base image
 ```bash
 cd ~
 sudo apt-get install -y wget
 wget https://download.jetbrains.com/cpp/CLion-2018.2-RC3.tar.gz
 tar -xzf CLion-2018.2-RC3.tar.gz
 ```
-Step 7 - Start clion, open project, compile and debug
+Step 7 - Developer loop from clion using ubuntu_16.04_x64-omega-clion as a base image
 
-Step 8 - Developer loop from command line
+Step 8 - Developer loop from command line using ubuntu_16.04_x64-omega-deps as a base image
 ```bash
 -- on github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in to right corner
 -- so your own fork will appear here: https://github.com/omegacoinnetwork/omegacoin/network/members
@@ -133,6 +133,13 @@ git remote add upstream https://github.com/omegacoinnetwork/omegacoin.git
 git remote -v
 -- pull from your fork
 git pull origin master
+-- change code by implementing on of the feature here - https://trello.com/b/ZoeSmaeh/omega-governance
+-- commit changes to your local branch with detailed comment message
+-- push to your forked github repo origin 
+-- finally create pull request from here https://github.com/omegacoinnetwork/omegacoin/pulls and explain what was changed
+-- in details for further code review
+-- wait for code review 
+-- correct your code to pass code review and update your pull request
+-- your code is pulled into https://github.com/omegacoinnetwork/omegacoin main repository and will be included in next
+-- wallet release version
 ```
-
-Step 9 - Developer loop from clion
