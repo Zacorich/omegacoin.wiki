@@ -59,8 +59,8 @@ sudo apt remove snapd
 1. Open Oracle VM VirtualBox Manager GUI app
 2. select the image we worked on and make sure "Current State(changed)" is selected
 3. Press "Clone" button; give it a name; Clone type: Full Clone ; Snapshots: Current machine state; press "Clone"
-4. Upload C:\Users\<Username>\VirtualBox VMs\<Created clone> to some public place
-5. Open [CloneVDI](https://forums.virtualbox.org/download/file.php?id=29467&sid=7181b10b910928e5e3430c58f0e35162) and by keeping old UUID and enabling "Compact drive while copying" clone huge source *.vdi after VirtualBox(doens't do compacting) to destination packed *-clone.vdi ; once done switch those places 
+4. Open [CloneVDI](https://forums.virtualbox.org/download/file.php?id=29467&sid=7181b10b910928e5e3430c58f0e35162) and by keeping old UUID and enabling "Compact drive while copying" clone huge source *.vdi after VirtualBox(doens't do compacting) to destination packed *-clone.vdi ; once done switch those places 
+5. Upload C:\Users\<Username>\VirtualBox VMs\<Created clone> to some public place
 
 # STEP 3[skip to Step 4] - Get VirtualBox image where vanilla Ubuntu 16.04x64 server is installed
 Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.04_x64-openbox-v1](https://drive.google.com/open?id=1trf4lPNWNThcRes-7-q9hNyUd72_Gnvc)
