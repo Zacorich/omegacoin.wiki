@@ -12,7 +12,7 @@ exec openbox-session
 
 startx
 
--- install VirtualBox Guest Addirions for Linux 5.2.8 - 30 minutes
+-- install VirtualBox Guest Additions for Linux 5.2.8 - 30 minutes
 sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r) gcc make perl
 sudo mount /dev/cdrom /media/cdrom
 cd /media/cdrom
@@ -61,7 +61,7 @@ sudo apt remove snapd
 3. Press "Clone" button; give it a name; Clone type: Full Clone ; Snapshots: Current machine state; press "Clone"
 4. Upload C:\Users\<Username>\VirtualBox VMs\<Created clone> to some public place
 
-# STEP 3 - Get VirtualBox image where vanilla Ubuntu 16.04x64 server is installed
+# STEP 3[skip to Step 4] - Get VirtualBox image where vanilla Ubuntu 16.04x64 server is installed
 Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.04_x64-openbox-v1](https://drive.google.com/open?id=1trf4lPNWNThcRes-7-q9hNyUd72_Gnvc)
 
 **Sudo username:** ubuntu
@@ -70,3 +70,69 @@ Download folder and run **ubuntu_16.04_x64-openbox-v1.vbox** file : [ubuntu_16.0
 
 # STEP 4[skip to Step 5] - Install clion with dependencies and compile wallet code using ubuntu_16.04_x64-openbox-v1 image as a base
 
+1. [OPTIONAL]set host VirtualBox \ Devices \ Shared Folders \ Shared Folders Settings \ Add Share - Folder path: E:\ ; Auto-mount; Make Permanent ; Do this on both virtual machines and reboot them; to copy omegacoin precompiled project to save time run #sudo cp -R ~/CLionProjects/omegacoin/ /media/sf_E_DRIVE/omegacoin on vm containing it and run #mkdir -p ~/CLionProjects/omegacoin/ #sudo cp -R /media/sf_E_DRIVE/omegacoin ~/omegacoin/ ; sudo chown -R ubuntu:ubuntu ~/omegacoin/ ; chmod 777 -R ~/omegacoin/
+
+2. Give 2 Cores and 3GB of RAM to vm with VirtualBox
+
+3. Install following dependencies for Ubuntu 16.04x64
+```bash
+#!/bin/sh
+sudo add-apt-repository ppa:bitcoin/bitcoin
+sudo apt-get update
+sudo apt-get install -y libdb4.8-dev libdb4.8++-dev
+sudo apt-get install -y git autoconf build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils
+sudo apt-get install -y libboost-all-dev
+sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler
+```
+
+# STEP 5 - Compile latest wallet linux version[**Official compilation instruction for Ubuntu 16.04x64 vm**]
+1. Download image with pre-installed dependencies
+
+2. Clone(1 minute) and compile(1 hour on 2 core 3 GB RAM) latest version of the wallet
+```bash
+-- image already contain some previous release version of the code with omegacoin official master branch remote configured
+cd ~ ; rm -Rf ~/omegacoin
+git clone https://github.com/omegacoinnetwork/omegacoin.git
+cd ~/omegacoin
+-- list available tag names and find the latest release tag name in https://github.com/omegacoinnetwork/omegacoin/releases
+git tag -l
+-- checkout by tag name. example for 0.12.5.1 version: git checkout tags/0.12.5.1
+git checkout tags/<tag name>
+
+-- autogen(30 sec), configure(1 min), make(1 hour), install(30 sec) and make binary light
+./autogen.sh
+./configure
+make
+sudo make install
+sudo strip /usr/local/bin/omegacoind
+-- feel free to use /usr/local/bin/omegacoind on x64 linux systems
+```
+
+Step 6 - TODO: Install clion and correct how system files sync is working
+```bash
+cd ~
+sudo apt-get install -y wget
+wget https://download.jetbrains.com/cpp/CLion-2018.2-RC3.tar.gz
+tar -xzf CLion-2018.2-RC3.tar.gz
+```
+Step 7 - Start clion, open project, compile and debug
+
+Step 8 - Developer loop from command line
+```bash
+-- on github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in to right corner
+-- so your own fork will appear here: https://github.com/omegacoinnetwork/omegacoin/network/members
+-- !!! so you can commit and push to your own fork and finally create pull requests here: 
+-- https://github.com/omegacoinnetwork/omegacoin/pulls
+cd ~
+git clone <Your github fork https link(example: https://github.com/Zacorich/omegacoin.git)>
+cd ~/omegacoin
+git remote remove origin
+git remote add origin <Your github fork https link(example: https://github.com/Zacorich/omegacoin.git)>
+git remote remove upstream
+git remote add upstream https://github.com/omegacoinnetwork/omegacoin.git
+git remote -v
+-- pull from your fork
+git pull origin master
+```
+
+Step 9 - Developer loop from clion
