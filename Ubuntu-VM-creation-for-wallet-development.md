@@ -42,10 +42,9 @@ cp /etc/xdg/openbox/rc.xml ~/.config/openbox/
 
 nano ~/.config/openbox/autostart
 lxpolkit &
-clipit & #a tray clipboard manager
+#clipit & #a tray clipboard manager
 compton & #the compositor
 tint2 & #the panel
-```
 
 -- make sure when we login with ubuntu user it runs startx once if no display
 nano ~/.bashrc
@@ -53,5 +52,16 @@ if [[ ! $DISPLAY && $XDG_VTNR -eq 1 ]]; then
   exec startx
 fi
 
+--install some file manager - 60M
+sudo apt-get install -y pcmanfm
 
+--remove some useless packages
+sudo apt remove snapd
 
+```
+
+# Create minimized image from VirtualBox snapshot to be used on its own
+
+1. Open Oracle VM VirtualBox Manager GUI app
+2. select the image we worked on and make sure "Current State(changed)" is selected
+3. Press "Clone" button; give it a name; Clone type: Full Clone ; Snapshots: Current machine state; press "Clone"
