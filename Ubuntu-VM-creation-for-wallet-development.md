@@ -108,16 +108,16 @@ sudo strip /usr/local/bin/omegacoind
 -- feel free to use /usr/local/bin/omegacoind on x64 linux systems
 ```
 
-Step 6[Skip to Step 7] - TODO: Install clion using ubuntu_16.04_x64-omega-deps as a base image
+# Step 6[Skip to Step 7] - TODO: Install clion using ubuntu_16.04_x64-omega-deps as a base image
 ```bash
 cd ~
 sudo apt-get install -y wget
 wget https://download.jetbrains.com/cpp/CLion-2018.2-RC3.tar.gz
 tar -xzf CLion-2018.2-RC3.tar.gz
 ```
-Step 7 - Developer loop from clion using ubuntu_16.04_x64-omega-clion as a base image
+# Step 7 - Developer loop from clion using ubuntu_16.04_x64-omega-clion as a base image
 
-Step 8 - Developer loop from command line using ubuntu_16.04_x64-omega-deps as a base image
+# Step 8 - Developer loop from command line using ubuntu_16.04_x64-omega-deps as a base image
 ```bash
 -- on github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in to right corner
 -- so your own fork will appear here: https://github.com/omegacoinnetwork/omegacoin/network/members
