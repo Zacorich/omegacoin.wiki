@@ -87,9 +87,14 @@ sudo apt-get install -y libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools
 ```
 
 # STEP 5[skip to Step 6] - Compile latest wallet linux version using ubuntu_16.04_x64-omega-deps as a base image [**Official compilation instruction for Ubuntu 16.04x64 quick compilation**]
-1. Download image with pre-installed dependencies
+1. Download image with pre-installed dependencies and run ubuntu_16.04_x64-omega-deps.vbox : [link](https://drive.google.com/drive/u/5/folders/1DLuX17fT7vf10b4uc6T8FkWq6Av9sTfk) ; 
 
-2. Clone(1 minute) and compile(1 hour on 2 core 3 GB RAM) latest version of the wallet
+2. Login as ubuntu user and open terminal from openbox toolbar
+**Sudo username:** ubuntu
+**Sudo password:** ubuntu
+**Root password:** ubuntu
+
+3. Clone(1 minute) and compile(1 hour on 2 core 3 GB RAM) latest version of the wallet
 ```bash
 -- image already contain some previous release version of the code with omegacoin official master branch remote configured
 cd ~ ; rm -Rf ~/omegacoin
