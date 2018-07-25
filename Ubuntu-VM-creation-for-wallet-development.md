@@ -175,7 +175,9 @@ sudo strip /usr/local/bin/omegacoind
 
 
 # Step 7- Developer loop from clion using ubuntu_16.04_x64-omega-clion as a base image
-1. Download image with pre-installed dependencies and run ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm) ; 
+1. Download image with pre-installed dependencies and pre-compiled source code and
+run ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm) ; 
+** This will save you loads of time completing Steps 1-6 of this wiki !**
 
 2. Login as ubuntu user and open terminal from openbox toolbar
 **Sudo username:** ubuntu
