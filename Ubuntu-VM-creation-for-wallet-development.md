@@ -13,7 +13,8 @@ exec openbox-session
 startx
 
 -- install VirtualBox Guest Additions for Linux 5.2.8 - 30 minutes
-sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r) gcc make perl
+sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r) 
+sudo apt-get install -y gcc make perl
 sudo mount /dev/cdrom /media/cdrom
 cd /media/cdrom
 sudo su
