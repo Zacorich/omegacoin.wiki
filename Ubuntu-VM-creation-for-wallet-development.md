@@ -129,18 +129,41 @@ sudo apt update; sudo apt install -y oracle-java8-installer
 ~/clion-2018.2/bin/clion.sh
 nano ~/.local/share/applications/clion.desktop
 [Desktop Entry]  
-Version=1.0  
 Exec=/home/ubuntu/clion-2018.2/bin/clion.sh 
 Name=Clion 2018.2  
 GenericName=Clion 2018.2   
 Comment=Clion 2018.2   
+Icon=clion.png
 Encoding=UTF-8  
 Terminal=true  
 Type=Application  
 Categories=Application;Network;
 -- make sure clion.desktop is executable
-chmod +x ~/clion-2018.2/bin/clion.desktop
+chmod +x ~/.local/share/applications/clion.desktop
+-- copy clion icon to ~/.icons
+mkdir ~/.icons/
+cp /home/ubuntu/clion-2018.2/bin/clion.png ~/.icons/clion.png
+
 --in tint2 / Properties / Launcher and clion to toolbar
+
+--configure empty trash command on tint2
+sudo apt-get remove -y gvfs-bin
+sudo apt-get install -y trash-cli
+trash-empty
+nano ~/.local/share/applications/empty-trash.desktop
+[Desktop Entry]  
+Exec=trash-empty 
+Name=Empty Trash 
+GenericName=Empty Trash  
+Comment=Empty Trash  
+Encoding=UTF-8  
+Terminal=true  
+Type=Application  
+Categories=Application;Network;
+-- make sure it is executable
+chmod +x ~/.local/share/applications/empty-trash.desktop
+-- in PCManFM create bookmark for Trash folder. To delete without trash use shift+delete
+/home/ubuntu/.local/share/Trash/files
 ```
 2. open terminal and build omega wallet for the first time from official branch
 ```bash
@@ -162,13 +185,126 @@ sudo strip /usr/local/bin/omegacoind
 3. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and create omegacoin project from source. Open clion terminal and run 
 ```bash
 --compile code after change
-make
+time make
 --optional install
 sudo make install
 sudo strip /usr/local/bin/omegacoind
 ```
-4. Start omegacoind with debug configuration to check how it works.
+4. Create omegacoind, omegacointx, omegacoin-cli, omegacoin-qt configurations in clion
+[read how to generate CMakeLists.txt file](https://www.jetbrains.com/help/clion/importing-cmake-project.html)
+  
+    1. File / Import Project...
+    2. Select directory to import: /home/ubuntu/omegacoin
+    3. Import CMake project: <should pre-select only source file for you> press ok and open new project in This Window
+    4. Make sure omegacoin target appeared in configurations to select and add one by one following executables with omegacoin target selected : src/omegacoind , src/omegacoin-tx, src/omegacoin-cli, src/qt/omegacoin-qt
+    5. Remove build before launch in every configuration as we use #make to build project currently not cmake
 
-6. close clion and then in terminal run(to enable clion licensing window for someone who will use this image): rm -Rf ~/.CLion2018.2/
+5. Start omegacoin-qt configuration in debug mode and select configuration folder to be /home/ubuntu/omegacoin/.omegacoincore/ and sync with mainnet (+500MB)
 
-7. create snapshot clone with VirtualBox, pack it with CloneVDI tool and upload image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
+6. Install log viewer and open logs in gnome terminal
+```bash
+sudo apt-get install -y lnav
+-- create log shortcut to start quickly
+nano ~/.local/share/applications/omega-logs.desktop
+[Desktop Entry]  
+Exec=gnome-terminal -x bash -c "lnav -t /home/ubuntu/omegacoin/.omegacoincore/debug.log"
+Name=Omega logs
+GenericName=Omega logs  
+Comment=Omega logs  
+Encoding=UTF-8  
+Terminal=true  
+Type=Application  
+Categories=Application;Network;
+-- make sure clion.desktop is executable
+chmod +x ~/.local/share/applications/omega-logs.desktop
+
+-- use i key from your keyboard to switch lnav output to histogram view
+-- use p key to view the log parser result
+-- use m key to mark the top log line
+-- use e / shift+e to navigate around errors only
+```
+
+7. Install wireshark to analyse network in detail
+```bash
+sudo apt-get install libcap2-bin wireshark
+sudo dpkg-reconfigure wireshark-common
+-- be default only root can sniff packets we need to allow non-superuser to do that as well
+-- ubuntu is a username here
+sudo chgrp ubuntu /usr/bin/dumpcap
+sudo chmod 750 /usr/bin/dumpcap
+sudo setcap cap_net_raw,cap_net_admin+eip /usr/bin/dumpcap
+-- add wireshart to tint2 toolbar and start it from there
+-- here is a good article on how to analyse bandwidth
+-- http://blog.davidvassallo.me/2010/03/22/measuring-bandwidth-using-wireshark/
+```
+
+8. close clion and then in terminal run(to enable clion licensing window for someone who will use this image): rm -Rf /home/ubuntu/.CLion2018.2/config/eval/ ; check for licensing window to appear by running clion again
+
+
+10. [Can skip if ubuntu was installed without encryption feature]Stop user folder encryption that is an option you can enable during ubuntu install - [solution](https://askubuntu.com/questions/4950/how-to-stop-using-built-in-home-directory-encryption)
+```bash
+--remove swap partition
+swapoff -a
+sudo gparted
+-- delete swap partition and reboot ; then wait for some mystical encryption during boot
+-- after reboot run gparted again and increase partition size to take all 10 GB disk - no restart needed for that
+-- remove clion installation folder without settings
+rm -Rf ~/clion-2018.2/
+-- make sure /home/ubuntu folder is smaller than free space available on the disk(2.7G < 3.3G)
+-- https://askubuntu.com/questions/4950/how-to-stop-using-built-in-home-directory-encryption
+sudo cp -rp /home/ubuntu /home/ubuntu.backup
+-- logout and login as root
+--make sure /home/ubuntu is not mounted following command must return nothing
+mount | grep ecryptfs
+--remove ecryptfs crap from backup
+sudo rm -Rf /home/ubuntu.backup/.ecryptfs /home/ubuntu.backup/.Private
+--move encrypted folder to new place to trick ecryptfs
+move /home/ubuntu /home/ubuntu-old
+--move backup back to user
+mv /home/ubuntu.backup /home/ubuntu
+--Login as ubuntu user and check that everything works and eCryptfs does not kick in.
+mount | grep ecryptfs
+--Remove the original contents of user’s home folder and the encrypted data.
+sudo rm -rf /home/ubuntu-old
+sudo rm -rf /home/.ecryptfs/ubuntu
+--reboot for eCryptfs to free up resources
+--can also remove the eCryptfs service completely
+sudo apt-get remove -y ecryptfs-utils libecryptfs0
+--edit fstab crypttab and remove swap partition from the lists
+sudo nano /etc/fstab
+sudo nano /etc/crypttab
+cryptsetup remove cryptswap1
+-- reboot to experience faster boot without cryptswap to kick in
+-- reinstall clion just and make sure clion fsnotify works correctly
+cd ~
+wget https://download.jetbrains.com/cpp/CLion-2018.2-RC3.tar.gz
+tar -xzf CLion-2018.2-RC3.tar.gz
+--increase fs.inotify.max_user_watches so clion can feel better
+sudo nano /etc/sysctl.conf
+--add line: fs.inotify.max_user_watches=524288
+sudo sysctl -w fs.inotify.max_user_watches=524288
+reboot
+sudo sysctl -a | grep fs.inotify.max_user_watches
+```
+
+11. start vm, install gparted and increase partition size to 12GB with gparted
+```bash
+sudo apt install -y gparted
+sudo gparted
+-- increase partition size with ui
+-- install disk space usage visual tool
+sudo add-apt-repository ppa:nathan-renniewaldock/qdirstat
+sudo apt-get update
+sudo apt install qdirstat
+sudo qdirstat
+-- delete /var/cache/oracle-jdk8-installer/jdk-8u181-linux-x64.tar.gz
+-- delete omege debug binaries in /usr/local/bin/omega*
+sudo rm -f /usr/local/bin/*omega*
+-- empty apt cache
+sudo apt-get clean
+-- empty trash
+-- delete any useless files from /home/ubuntu folder(must be not encrypted to analyse it with qdirstat)
+```
+
+9. create snapshot clone with VirtualBox, pack it with CloneVDI tool and increase disk size to 15GB.
+12. Upload final image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
