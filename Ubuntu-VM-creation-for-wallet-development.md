@@ -114,7 +114,7 @@ sudo strip /usr/local/bin/omegacoind
 -- feel free to use /usr/local/bin/omegacoind on x64 linux systems
 ```
 
-# Step 6[Skip to Step 7] - TODO: Install clion using ubuntu_16.04_x64-omega-deps as a base image
+# Step 6[Skip to Step 7] - Install clion using ubuntu_16.04_x64-omega-deps as a base image
 1. install clion
 ```bash
 cd ~
@@ -126,6 +126,20 @@ sudo add-apt-repository ppa:webupd8team/java
 sudo apt update; sudo apt install -y oracle-java8-installer
 --start your 30 day clion trial
 ~/clion-2018.2/bin/clion.sh
+nano ~/.local/share/applications/clion.desktop
+[Desktop Entry]  
+Version=1.0  
+Exec=/home/ubuntu/clion-2018.2/bin/clion.sh 
+Name=Clion 2018.2  
+GenericName=Clion 2018.2   
+Comment=Clion 2018.2   
+Encoding=UTF-8  
+Terminal=true  
+Type=Application  
+Categories=Application;Network;
+-- make sure clion.desktop is executable
+chmod +x ~/clion-2018.2/bin/clion.desktop
+--in tint2 / Properties / Launcher and clion to toolbar
 ```
 2. open terminal and build omega wallet for the first time from official branch
 ```bash
@@ -144,13 +158,19 @@ sudo make install
 sudo strip /usr/local/bin/omegacoind
 ```
 
-3. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and create omegacoin project from source: 
+3. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and create omegacoin project from source. Open clion terminal and run 
+```bash
+--compile code after change
+make
+--optional install
+sudo make install
+sudo strip /usr/local/bin/omegacoind
+```
+4. Start omegacoind with debug configuration to check how it works.
 
-4. Start omegacoind with debug configuration. Here you can start to play with code brake points. Introduce some code change.
+6. close clion and then in terminal run(to enable clion licensing window for someone who will use this image): rm -Rf ~/.CLion2018.2/
 
-6. close clion and then in terminal run: rm -Rf ~/.CLion2018.2/
-
-7. create snapshot clone with VirtualBox, pack it with CloneVDI tool and publish image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
+7. create snapshot clone with VirtualBox, pack it with CloneVDI tool and upload image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
 
 
 # Step 7- Developer loop from clion using ubuntu_16.04_x64-omega-clion as a base image
@@ -159,31 +179,30 @@ sudo strip /usr/local/bin/omegacoind
 2. Login as ubuntu user and open terminal from openbox toolbar
 **Sudo username:** ubuntu
 **Sudo password:** ubuntu
-**Root password:** ubuntu 
+**Root password:** ubuntu
 
 3. On github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in to right corner
 so your own fork will appear here: https://github.com/omegacoinnetwork/omegacoin/network/members.
 Your objective is to create as many useful pull request as possible here: https://github.com/omegacoinnetwork/omegacoin/pulls
 
-5. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and open existing omegacoin project in clion.
+4. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and open existing omegacoin project in clion.
 
-6. Update code with latest changes from offical branch and wait for project to re-index
+5. Update code with latest changes from offical branch and wait for project to re-index
 
-7. connect your forked branch remote to the git repo:  
+6. connect your forked branch remote to the git repo:  
 
-8. Start omegacoind with debug configuration. Here you can start to play with code brake points and latest released version of the wallet. Introduce some code change that solve one of the issues or cards described here: https://trello.com/b/ZoeSmaeh/omega-governance , https://github.com/omegacoinnetwork/omegacoin/issues, https://github.com/omegacoinnetwork/omegacoin/pulls
+7. Start omegacoind with debug configuration. Here you can start to play with code brake points and latest released version of the wallet. Introduce some code change that solve one of the issues or cards described here: https://trello.com/b/ZoeSmaeh/omega-governance , https://github.com/omegacoinnetwork/omegacoin/issues, https://github.com/omegacoinnetwork/omegacoin/pulls
 
 8. Commit and push to your github forked repo: 
 
-9. Create pull request: 
+9. Create/Update pull request: 
 
 10. Wait for code review to pass: 
 
-11. If code review didn't pass you should repeat steps 8, 7 and then update you pull request with newer commits:
+11. If code review didn't pass you should repeat steps 7, 8 and 9(update you pull request with newer commits):
 https://github.com/omegacoinnetwork/omegacoin/pulls
 
-12. Once code review passed your code will merged into main omega wallet codebase and you can continue development from step 8 again
-
+12. Once code review passed your commits will be merged into main omega wallet codebase and you can continue development from step 7
 
 # Step 8 - Developer loop from command line using ubuntu_16.04_x64-omega-deps as a base image
 ```bash
