@@ -241,7 +241,7 @@ sudo setcap cap_net_raw,cap_net_admin+eip /usr/bin/dumpcap
 8. close clion and then in terminal run(to enable clion licensing window for someone who will use this image): rm -Rf /home/ubuntu/.CLion2018.2/config/eval/ ; check for licensing window to appear by running clion again
 
 
-10. [Can skip if ubuntu was installed without encryption feature]Stop user folder encryption that is an option you can enable during ubuntu install - [solution](https://askubuntu.com/questions/4950/how-to-stop-using-built-in-home-directory-encryption)
+9. [Can skip if ubuntu was installed without encryption feature]Stop user folder encryption that is an option you can enable during ubuntu install - [solution](https://askubuntu.com/questions/4950/how-to-stop-using-built-in-home-directory-encryption)
 ```bash
 --remove swap partition
 swapoff -a
@@ -287,7 +287,7 @@ reboot
 sudo sysctl -a | grep fs.inotify.max_user_watches
 ```
 
-11. start vm, install gparted and increase partition size to 12GB with gparted
+10. remove any useless files before publishing final image
 ```bash
 sudo apt install -y gparted
 sudo gparted
@@ -304,7 +304,11 @@ sudo rm -f /usr/local/bin/*omega*
 sudo apt-get clean
 -- empty trash
 -- delete any useless files from /home/ubuntu folder(must be not encrypted to analyse it with qdirstat)
+-- delete compiled debug binaries of omega
+cd /home/ubuntu/omegacoin/
+rm -f ./src/omegacoind ./src/omegacoin-tx ./src/omegacoin-cli ./src/qt/omegacoin-qt ./src/test/test_omegacoin ./src/bench/bench_omegacoin
 ```
 
-9. create snapshot clone with VirtualBox, pack it with CloneVDI tool and increase disk size to 15GB.
+11. Say hello to "Fat Sheep" and create snapshot clone with VirtualBox, pack it with CloneVDI tool, increase disk size to 12GB and compact it during cloging. - 6.83 GB (7,344,234,496 bytes) yay!
+
 12. Upload final image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
