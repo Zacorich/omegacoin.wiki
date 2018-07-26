@@ -1,6 +1,6 @@
 1. Download image with pre-installed dependencies and pre-compiled source code and
 run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm?usp=sharing) ; 
-**This will save your time significantly. Otherwise you would have to complete Steps 1-6 of this wiki by yourself!**
+**This will save your time significantly. Otherwise you would have to complete Steps 1-6 of [this wiki page](https://github.com/Zacorich/omegacoin/wiki/Ubuntu-VM-creation-for-wallet-development) by yourself!**
 **Guest minimal requirements to run:**
 RAM 3090 MB(to debug wallet) and 4000 MB(to run make build in parallel), 2 CPU Cores, Optional additional 4100 MB Disk space on host to suspend vm
 
