@@ -2,13 +2,17 @@
 run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm?usp=sharing) ; 
 **This will save your time significantly. Otherwise you would have to complete Steps 1-6 of this wiki by yourself!**
 **Guest minimal requirements to run:**
-3500 MB of RAM(or configure swap once vm is running to have at least that amount of RAM in total) , 2 CPU Cores
+RAM 3090 MB(to debug wallet) and 4000 MB(to run make build in parallel), 2 CPU Cores, Optional additional 4100 MB Disk space on host to suspend vm
 
-    RAM Usage Brakedown:
-    * System(QDirStat, htop, 3 Gnome terminals, PCManFM, OpenBox, tint2, lnav) - 190 MB
-    * CLion with 10 *.cpp files open -  1570 MB(Total: 1760 MB )
-    * Make running - 970 MB(Total: 1980 MB RAM + 750 MB swap or 2730 MB only RAM)
-    * omegacoin-qt in debug mode running - 1140 MB(Total: 2900 MB RAM or 3230 MB if make is run in parallel)
+    RAM usage maximum by processes(VirtualBox *.vbox file is set to 4100 MB RAM by default):
+    * System(QDirStat, htop, 3 Gnome terminals, PCManFM, OpenBox, tint2, lnav) - 207 MB
+    * CLion with 10 *.cpp files opened - +2313 MB(Total: 2520 MB )
+    * omegacoin-qt in debug mode running - +399 MB(Total: 2919 MB)
+    * wireshark-qt with capturing running- +171 MB(Total: 3090 MB)
+    * Make build running in parallel- +910 MB(Total: 4000 MB)
+   
+
+    ***If swap used for example, what would take no swap config to build in 2 minutes will take 7m30s to build with swap**
 
 2. Login as ubuntu user
 **Sudo username:** ubuntu
