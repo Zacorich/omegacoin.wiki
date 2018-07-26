@@ -48,7 +48,7 @@ git branch -u fork/master
 
 11. Introduce some code change that solve one of the issues or cards described here: https://trello.com/b/ZoeSmaeh/omega-governance , https://github.com/omegacoinnetwork/omegacoin/issues, https://github.com/omegacoinnetwork/omegacoin/pulls
 
-12. Commit and push your local commits to your forked branch on github. Press ctrl+k to do commit to your local branch. Press ctrl+shift+k and the "Puss" button to push your commits to your forked repo hosted on github.com. Wait for balloon saying "Successful push".
+12. Commit and push your local commits to your forked branch on github. Press ctrl+k to do commit to your local branch. Press ctrl+shift+k and the "Push" button to push your commits to your forked repo hosted on github.com. Wait for balloon saying "Successful push".
 
 13. Create/Update pull request. Open official omega repo pull requests page in any browser : [https://github.com/omegacoinnetwork/omegacoin/pulls](https://github.com/omegacoinnetwork/omegacoin/pulls). Press "New pull request" button. Press on "compare across forks". Select base fork: "omegacoinnetwork/omegacoin" with base: "master".
 Select head fork: "<find your fork name>(example: Zacorich/omegacoin)" compare: "<your fork branch>(example: master)". And finally press: "Create pull request" green button. Write the pull request information message explicity describing what was done in commits you want to be included into official omega wallet repo. Bookmark your pull request link for reference(example: https://github.com/omegacoinnetwork/omegacoin/pull/11).
