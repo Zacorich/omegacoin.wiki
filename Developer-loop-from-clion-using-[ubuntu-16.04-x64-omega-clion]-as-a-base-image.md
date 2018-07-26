@@ -14,30 +14,47 @@ RAM 3090 MB(to debug wallet) and 4000 MB(to run make build in parallel), 2 CPU C
 
     ***If swap used for example, what would take no swap config to build in 2 minutes will take 7m30s to build with swap**
 
-2. Login as ubuntu user
+2. Start vm and login as ubuntu user. Further I call the running VirtualBox image simply - "vm".
 **Sudo username:** ubuntu
 **Sudo password:** ubuntu
 **Root password:** ubuntu
 
-3. On github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in to right corner
+3. On github go to https://github.com/omegacoinnetwork/omegacoin and press "Fork" in the top-right corner
 so your own fork will appear here: https://github.com/omegacoinnetwork/omegacoin/network/members.
-Your objective is to create/close as many useful pull request as possible here: https://github.com/omegacoinnetwork/omegacoin/pulls
+Your objective is to create/close as many useful pull request as possible here: https://github.com/omegacoinnetwork/omegacoin/pulls;
 
-4. start 30 day clion trial: ~/clion-2018.2/bin/clion.sh and open existing omegacoin project in clion.
+4. Open your forked repo on github.com in any of your browsers and click "Clone or Download" button to get https link. Save the link into clipboard.
 
-5. Update code with latest changes from offical branch and wait for project to re-index
+5. Inside vm start clion by clicking shortcut on toolbar. Select "Evaluate for free" bullet and press "Evaluate" button to start your 30 day clion trial. clion will by default open omegacoin pre-configured project for you.
 
-6. Configure remote url of your forked branch:  
+6. Checkout local master branch: VCS / Git / Branches... / master / checkout . You can get to the same menu in the bottom-right corner of clion that states "Git:..." . Initially source is detached from head to latest Tag of the repo so you must make sure you are on your local main branch before doing any work and committing.
 
-7. Start omegacoind with debug configuration. Here you can start to play with code brake points and latest released version of the wallet. Introduce some code change that solve one of the issues or cards described here: https://trello.com/b/ZoeSmaeh/omega-governance , https://github.com/omegacoinnetwork/omegacoin/issues, https://github.com/omegacoinnetwork/omegacoin/pulls
+7. Press "ctrl+t" or blue arrow icon in top-right corner of clion. Update type: Merge , Clean working tree before update: Using Stash. Balloon stating "All files up-to-date" must appear.
 
-8. Commit and push to your github forked repo: 
+8. Compile project for the first time. Open **View / Tool Windows / Terminal** and type "time make". If project to be compiled completely from scratch with minimum system requirements it will take about 45 minutes to do so. As this vm already pre-compiled project once, it should take you about 2 minute just to build executable binaries for the project. You can delete executable binaries with the following bash command and build project again with "time make" or simply "make".
 
-9. Create/Update pull request: 
+    ```bash
+    rm -f ./src/omegacoind ./src/omegacoin-tx ./src/omegacoin-cli ./src/qt/omegacoin-qt ./src/test/test_omegacoin ./src/bench/bench_omegacoin
+    ```
+9. Press **Shift+F9** to start omegacoin-qt debug version. The program will stop on the brake point set at the app entry point. Press **F9** to resume app. Omega wallet qt app will start to update blockhain from mainnet into /home/ubuntu/omegacoin/.omegacoincore. Wait for it to sync with mainnet and if some errors just close debug and continue with step 10. You can start multiple wallet at the same time as well.
 
-10. Wait for code review to pass: 
+10. Configure remote url of your forked branch(also called upstream). Open **File / Settings / Version Control / GitHub / Add account** and type in you github.com username and password(it won't be cached as used only to get token). Press "Apply" and type and remember your key-ring password in dialog "Choose password for new keyring"(example: 123456). Press "Ok". Open **VCS / Git / Remotes...** press "+" button and add your fork name( example name: "fork") and earlier in step 4 saved https link(example: https://github.com/Zacorich/omegacoin.git). Open terminal in clion and run following bash commands.
+```bash
+git fetch
+-- git branch -u <name of the remote you created: "fork">/<branch to select from your fork: "master">
+-- this will make sure you pull/push commits from/to your fork(that you configured write permission to with github.com) and not official omega repo
+git branch -u fork/master
+```
 
-11. If code review didn't pass you should repeat steps 7, 8 and 9(update you pull request with newer commits):
-https://github.com/omegacoinnetwork/omegacoin/pulls
+11. Introduce some code change that solve one of the issues or cards described here: https://trello.com/b/ZoeSmaeh/omega-governance , https://github.com/omegacoinnetwork/omegacoin/issues, https://github.com/omegacoinnetwork/omegacoin/pulls
 
-12. Once code review passed your commits will be merged into main omega wallet codebase and you can continue development from step 7
+12. Commit and push your local commits to your forked branch on github. Press ctrl+k to do commit to your local branch. Press ctrl+shift+k and the "Puss" button to push your commits to your forked repo hosted on github.com. Wait for balloon saying "Successful push".
+
+13. Create/Update pull request. Open official omega repo pull requests page in any browser : [https://github.com/omegacoinnetwork/omegacoin/pulls](https://github.com/omegacoinnetwork/omegacoin/pulls). Press "New pull request" button. Press on "compare across forks". Select base fork: "omegacoinnetwork/omegacoin" with base: "master".
+Select head fork: "<find your fork name>(example: Zacorich/omegacoin)" compare: "<your fork branch>(example: master)". And finally press: "Create pull request" green button. Write the pull request information message explicity describing what was done in commits you want to be included into official omega wallet repo. Bookmark your pull request link for reference(example: https://github.com/omegacoinnetwork/omegacoin/pull/11).
+
+14. Check you pull request link for code review to pass.
+
+15. If code review didn't pass you should repeat steps 11, 12 and 13(update you pull request with newer commits all done from your pull request link) 
+
+16. Once code review passed your commits will be merged into main omega wallet codebase and you can continue development from step 11.
