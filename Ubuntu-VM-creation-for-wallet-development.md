@@ -309,6 +309,20 @@ cd /home/ubuntu/omegacoin/
 rm -f ./src/omegacoind ./src/omegacoin-tx ./src/omegacoin-cli ./src/qt/omegacoin-qt ./src/test/test_omegacoin ./src/bench/bench_omegacoin
 ```
 
-11. Say hello to "Fat Sheep" and create snapshot clone with VirtualBox, pack it with CloneVDI tool, increase disk size to 12GB and compact it during cloging. - 6.83 GB (7,344,234,496 bytes) yay!
+11. Say hello to "Fat Sheep" and create snapshot clone with VirtualBox, pack it with CloneVDI tool, increase disk size to 12GB, **!!!Keep old UUID** and compact it during cloning. - 6.83 GB (7,344,234,496 bytes) yay!
 
 12. Upload final image into [ubuntu-16.04x64-omega-clion](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm)
+
+13. If mistakenly generated new UUID in step 11 and uploaded VDI image already.
+**Mistake:** uploaded VDI with 5aa73c9b-42d3-4a37-bbe8-e7842e6c00e7 UUID(selected generate new one in CloneVDI), but VirtualBox clone created from snapshot UUID is bd1af39f-5f9c-44f5-a591-a41ee52d6701 
+```powershell
+"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" showhdinfo "ubuntu-16.04x64-omega-clion.vdi"
+REM "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" internalcommands -?
+REM change VDI image UUID to the one uploaded already and correct vbox file to use correct UUID too - 5aa73c9b-42d3-4a37-bbe8-e7842e6c00e7
+"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" internalcommands sethduuid "ubuntu-16.04x64-omega-clion.vdi" "5aa73c9b-42d3-4a37-bbe8-e7842e6c00e7"
+REM edit vbox file 2 tags value to use correct UUID of VDI image - 
+REM VirtualBox / Machine / MediaRegistry / HardDisks / HardDisk / uuid="5aa73c9b-42d3-4a37-bbe8-e7842e6c00e7"
+REM VirtualBox / Machine / StorageControllers / StorageController name="SATA" / ttachedDevice type="HardDisk" / Image / uuid="5aa73c9b-42d3-4a37-bbe8-e7842e6c00e7"
+pause
+```
+
