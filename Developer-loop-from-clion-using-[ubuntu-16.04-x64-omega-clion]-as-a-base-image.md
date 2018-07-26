@@ -1,6 +1,14 @@
 1. Download image with pre-installed dependencies and pre-compiled source code and
-run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/u/5/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm) ; 
+run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm?usp=sharing) ; 
 **This will save your time significantly. Otherwise you would have to complete Steps 1-6 of this wiki by yourself!**
+**Guest minimal requirements to run:**
+3500 MB of RAM(or configure swap once vm is running to have at least that amount of RAM in total) , 2 CPU Cores
+
+    RAM Usage Brakedown:
+    * System(QDirStat, htop, 3 Gnome terminals, PCManFM, OpenBox, tint2, lnav) - 190 MB
+    * CLion with 10 *.cpp files open -  1570 MB(Total: 1760 MB )
+    * Make running - 970 MB(Total: 1980 MB RAM + 750 MB swap or 2730 MB only RAM)
+    * omegacoin-qt in debug mode running - 1140 MB(Total: 2900 MB RAM or 3230 MB if make is run in parallel)
 
 2. Login as ubuntu user
 **Sudo username:** ubuntu
