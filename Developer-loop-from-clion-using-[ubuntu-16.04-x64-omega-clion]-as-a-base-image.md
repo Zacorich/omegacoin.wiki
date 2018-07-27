@@ -1,3 +1,5 @@
+[Link to long video stream that created this tutorial](https://www.youtube.com/embed/HA7IsTeUELo?start=3049)
+
 1. Download image with pre-installed dependencies and pre-compiled source code and
 run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm?usp=sharing) ; 
 **This will save your time significantly. Otherwise you would have to complete Steps 1-13 of [this wiki page](https://github.com/Zacorich/omegacoin/wiki/Ubuntu-VM-creation-for-wallet-development) by yourself!**
