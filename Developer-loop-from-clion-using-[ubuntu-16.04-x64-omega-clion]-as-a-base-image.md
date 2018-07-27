@@ -4,7 +4,7 @@
 run/start ubuntu_16.04_x64-omega-clion.vbox : [link](https://drive.google.com/drive/folders/1BXNYzbzJdyiDQt3ECDVJ7BM7zcrHxcdm?usp=sharing) ; 
 **This will save your time significantly. Otherwise you would have to complete Steps 1-13 of [this wiki page](https://github.com/Zacorich/omegacoin/wiki/Ubuntu-VM-creation-for-wallet-development) by yourself!**
 **Guest minimal requirements to run:**
-RAM 3090 MB(to debug wallet) and 4000 MB(to run make build in parallel), 2 CPU Cores, Optional additional 4100 MB Disk space on host to suspend vm
+RAM 3090 MB(to debug wallet) and 4000 MB(to run make build in parallel), 2 CPU Cores([3-4 Cores for Clang-tidy](https://github.com/Zacorich/omegacoin/wiki/CLion-2018.2-Tweaks/_edit#turn-off-clang-tidy-if-you-have-2-cpu-slow-cores)), Optional additional 4100 MB Disk space on host to suspend vm
 
     RAM usage maximum by processes(VirtualBox *.vbox file is set to 4100 MB RAM by default):
     * System(QDirStat, htop, 3 Gnome terminals, PCManFM, OpenBox, tint2, lnav) - 207 MB
