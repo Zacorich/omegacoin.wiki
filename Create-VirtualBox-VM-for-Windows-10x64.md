@@ -2,5 +2,5 @@
 2. Extracted zip
 3. Started *.OVA file and imported vmdk and vbox with 2+ GB RAM and 2+ CPUs (About 10Min on SSDs)
 4. Created snapshot
-5. Started VM
-6. Username: IEUser ; Password: 
+5. Started VM (10min) and 90 day trial will start as well
+6. Username: IEUser ; Password: Passw0rd!
