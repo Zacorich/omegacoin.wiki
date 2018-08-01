@@ -3,5 +3,5 @@
    ```bash
    tell application "System Events" to click at {880, 511}
    ```
-3. Once allow button disappeared being clicked by the script not your cursor(that is ridiculous!) you will try to install VirtualBox again and it should succeed
+3. Once allow button disappeared being clicked by the script not your cursor(that is ridiculous!) try to install VirtualBox again and it should succeed
 
