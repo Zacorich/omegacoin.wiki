@@ -7,4 +7,4 @@
 
 # Clean Windows 10 #
 1. Hide Cortana
-2. 
+2. Follow all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
