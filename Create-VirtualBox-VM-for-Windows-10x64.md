@@ -21,4 +21,4 @@
 7. Execute the command “sdelete64 -z c:” to zero out the free space in the windows virtual machine. Wait till the cleaning free space process reach 100%. (NOTE: I’ve used the 64-bit version of SDelete and my Windows 10 is 64-bit)
 8. Now, shut down windows 10
 9. Create clone of snapshot with Fat Sheep
-10. Execute the virtualbox manage command “VBoxManage modifyhd <?> --compact”. Instead of <?> use the full path of the location of VDI/VMDK file of the cloned snapshot
+10. Execute the virtualbox manage command “VBoxManage modifyhd ? --compact”. Instead of ? use the full path of the location of VDI/VMDK file of the cloned snapshot
