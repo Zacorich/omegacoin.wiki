@@ -4,4 +4,11 @@
    tell application "System Events" to click at {880, 511}
    ```
 3. Once allow button disappeared being clicked by the script not your cursor(that is ridiculous!) try to install VirtualBox again and it should succeed
+4. Also to Allow Apps to run from Anywhere in macOS Gatekeeper you need to run following terminal command and you will see selection removed by Apple in System Preferences / Security & Privacy / General
+   ```bash
+   #to enable "Anywhere" selection
+   sudo spctl --master-enable
+   #to disable "Anywhere" selection
+   sudo spctl --master-disable
+   ```
 
