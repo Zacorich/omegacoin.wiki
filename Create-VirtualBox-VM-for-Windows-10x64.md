@@ -6,5 +6,6 @@
 6. Username: IEUser ; Password: Passw0rd!
 
 # Clean Windows 10 #
-1. Hide Cortana
-2. Follow all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
+1. Turn Off Cortana - The second option is by launching the Settings app and on Privacy, go to Speech, inking, & typing, and click Stop getting to know me.
+2. If you want to stop Microsoft from collecting personal information, you can go to the Privacy settings page and disable Send Microsoft info about how I write to help improving typing and writing in the future.
+3. Follow all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
