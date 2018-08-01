@@ -4,3 +4,7 @@
 4. Created snapshot
 5. Started VM (10min) and 90 day trial will start as well
 6. Username: IEUser ; Password: Passw0rd!
+
+# Clean Windows 10 #
+1. Hide Cortana
+2. 
