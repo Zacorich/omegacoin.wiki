@@ -13,7 +13,7 @@
 # Shrink VDI/VMDK image #
 1. Install “7zip”, “FreeCommander XE”,“NTFS Permissions Tools 1.3” , “treesize” apps and set owner of c:\windows to everyone and apply security settings to all subfiles
 2. With “NTFS Permissions Tools 1.3” set Advanced Permissions on C:\windows folder to Allow - Everyone for all sub-folders and sub-files
-3. Delete following folders with freecommander C:\windows\winsxs\Backup, chrecognizer, fax, mediaplayer, naturallanguage, sample, speech, winocr , games
+3. With “FreeCommander XE” running as Administrator, delete the following folders(search folders with filter feature) - C:\windows\winsxs\Backup, chrecognizer, fax, mediaplayer, naturallanguage, sample, speech, winocr , games
 4. Set ntfs compression on c:\windows folder
 5. Turn off hibernate from cmd as admin: powercfg.exe /hibernate off
 6. [link](https://www.mytecbits.com/microsoft/windows/shrink-virtualbox-vdi-on-mac-windows-10) Perform a disk cleanup using the Disk Cleanup tool ; Download the SDelete V2.0 from Windows Sysinternals. Extract the downloaded SDelete.zip file. You will see 2 executables sdelete.exe and sdelete64.exe ; 
