@@ -3,3 +3,4 @@
 3. Started *.OVA file and imported vmdk and vbox with 2+ GB RAM and 2+ CPUs (About 10Min on SSDs)
 4. Created snapshot
 5. Started VM
+6. Username: IEUser ; Password: 
