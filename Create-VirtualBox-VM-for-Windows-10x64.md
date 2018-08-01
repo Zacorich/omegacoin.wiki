@@ -1,3 +1,4 @@
 # Get Official image from Microsoft[[link](https://gist.github.com/zmwangx/e728c56f428bc703c6f6)]#
 1. [Used download link for virtual box](https://az792536.vo.msecnd.net/vms/VMBuild_20180425/VirtualBox/MSEdge/MSEdge.Win10.VirtualBox.zip) from [official page](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/) 
-2. Extracted zip, configured *.vbox with 2+ GB RAM and 2+ CPUs and started VM
+2. Extracted zip
+3. Started *.OVA file and imported vmdk and vbox with 2+ GB RAM and 2+ CPUs and started VM
