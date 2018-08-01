@@ -5,7 +5,8 @@
 5. Started VM (10min) and 90 day trial will start as well
 6. Username: IEUser ; Password: Passw0rd!
 
-# Clean Windows 10 #
+# Clean Windows 10 RAM and CPU#
 1. Turn Off Cortana - The second option is by launching the Settings app and on Privacy, go to Speech, inking, & typing, and click Stop getting to know me.
 2. If you want to stop Microsoft from collecting personal information, you can go to the **Settings / Privacy / Diagnostics & Feedback** page and disable Sending most of the data to Microsoft
-3. Follow all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
+3. Type the word “performance” in the search bar and select the option “Adjust Appearance vs. Performance in Windows.”
+4. Follow all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
