@@ -16,7 +16,7 @@
 3. With “FreeCommander XE” running as Administrator, delete the following folders(search folders with filter feature) - C:\windows\winsxs\Backup, chrecognizer, fax, mediaplayer, naturallanguage, sample, speech, winocr , games
 4. Set ntfs compression on c:\windows folder
 5. Turn off hibernate from cmd as admin: powercfg.exe /hibernate off
-6. [link](https://www.mytecbits.com/microsoft/windows/shrink-virtualbox-vdi-on-mac-windows-10) Perform a disk cleanup using the Disk Cleanup tool ; Download the SDelete V2.0 from [Windows Sysinternals](). Extract the downloaded SDelete.zip file. You will see 2 executables sdelete.exe and sdelete64.exe ; 
+6. [link](https://www.mytecbits.com/microsoft/windows/shrink-virtualbox-vdi-on-mac-windows-10) Perform a disk cleanup using the Disk Cleanup tool ; Download the SDelete V2.0 from [Windows Sysinternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sdelete). Extract the downloaded SDelete.zip file. You will see 2 executables sdelete.exe and sdelete64.exe ; 
 7. Execute the command “sdelete64 -z c:” to zero out the free space in the windows virtual machine. Wait till the cleaning free space process reach 100%. (NOTE: I’ve used the 64-bit version of SDelete and my Windows 10 is 64-bit)
 8. Now, shut down windows 10
 9. Create clone of snapshot with Fat Sheep
