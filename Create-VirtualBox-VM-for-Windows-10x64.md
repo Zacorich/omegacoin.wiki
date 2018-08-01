@@ -12,7 +12,7 @@
 
 # Shrink VDI/VMDK image #
 1. Install “7zip”, “FreeCommander XE”,“NTFS Permissions Tools 1.3” , “treesize” apps and set owner of c:\windows to everyone and apply security settings to all subfiles
-2. With “NTFS Permissions Tools 1.3” set Advanced Permissions on C:\windows folder to Allow - Everyone for all subfolders and sub-files
+2. With “NTFS Permissions Tools 1.3” set Advanced Permissions on C:\windows folder to Allow - Everyone for all sub-folders and sub-files
 3. Delete following folders with freecommander C:\windows\winsxs\Backup, chrecognizer, fax, mediaplayer, naturallanguage, sample, speech, winocr , games
 4. Set ntfs compression on c:\windows folder
 5. Turn off hibernate from cmd as admin: powercfg.exe /hibernate off
