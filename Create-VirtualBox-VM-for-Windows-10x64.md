@@ -9,3 +9,14 @@
 1. Stop Microsoft from collecting personal information, you can go to the **Settings / Privacy / Diagnostics & Feedback** page and disable Sending data to Microsoft
 3. Type the word “performance” in the search bar and select the option “Adjust Appearance vs. Performance in Windows.” Set paging file to same amount of RAM used for VM.
 4. Apply all tweaks - [here](https://github.com/Zacorich/omegacoin/wiki/Windows-10-Host-System-Tweaks)
+
+# Shrink VDI/VMDK image #
+1. Install “7zip”, “FreeCommander XE”,“NTFS Permissions Tools 1.3” , “treesize” apps and set owner of c:\windows to everyone and apply security settings to all subfiles
+2. Set ntfs compression on c:\windows folder
+3. Delete following folders with freecommander C:\windows\winsxs\Backup, chrecognizer, fax, mediaplayer, naturallanguage, sample, speech, winocr , games
+4. Turn off hibernate from cmd as admin: powercfg.exe /hibernate off
+5. [link](https://www.mytecbits.com/microsoft/windows/shrink-virtualbox-vdi-on-mac-windows-10) Perform a disk cleanup using the Disk Cleanup tool ; Download the SDelete V2.0 from Windows Sysinternals. Extract the downloaded SDelete.zip file. You will see 2 executables sdelete.exe and sdelete64.exe ; 
+6. Execute the command “sdelete64 -z c:” to zero out the free space in the windows virtual machine. Wait till the cleaning free space process reach 100%. (NOTE: I’ve used the 64-bit version of SDelete and my Windows 10 is 64-bit)
+7. Now, shut down windows 10
+8. Create clone of snapshot with Fat Sheep
+9. Execute the virtualbox manage command “VBoxManage modifyhd <?> --compact”. Instead of <?> use the full path of the location of VDI/VMDK file of the cloned snapshot
